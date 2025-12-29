@@ -1,0 +1,125 @@
+<mvc:View controllerName="trail.project1.controller.View1" 	xmlns:gt="sap.ui.table" xmlns:fb="sap.ui.comp.filterbar" xmlns:l="sap.ui.layout" xmlns:m="sap.m"     xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc" 
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    	<l:BlockLayout background="Dashboard">
+		<l:BlockLayoutRow class="sapUiNoContentPadding sapUiNoMargin">
+			<l:BlockLayoutCell backgroundColorSet="{worklistView>/BCELLCOLOR}" backgroundColorShade="{worklistView>/BCSHADE}">
+				<fb:FilterBar showClearOnFB="true" clear="OnClear" showFilterConfiguration="true" reset="onReset" search="onSearchEmpProfManager"
+					showGoOnFB="true" showRestoreButton="true" showClearButton="true" useToolbar="false">
+					<fb:filterGroupItems>
+						<fb:FilterGroupItem name="Employee Name" label="{i18n>employeeName}"  visibleInFilterBar="true"   groupName="DEFAULT">
+							<fb:control>
+								<Input value="{path: 'worklistView>/oWorklistFilter/FULLNAME'}" editable="true" valueHelpRequest="OpenFragmentSupEmployeeName"
+									valueHelpOnly="true" placeholder="{i18n>employeeName}" showValueHelp="true"/>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<fb:FilterGroupItem name="Employee ID" label="{i18n>employeeId}"  visibleInFilterBar="true"   groupName="DEFAULT">
+							<fb:control>
+								<Input value="{path: 'worklistView>/oWorklistFilter/EMPID'}" editable="true" valueHelpRequest="OpenFragmentSupEmployeeID"
+									valueHelpOnly="true" placeholder="{i18n>employeeId}" showValueHelp="true"/>
+							</fb:control>
+						</fb:FilterGroupItem>
+					</fb:filterGroupItems>
+				</fb:FilterBar>
+			</l:BlockLayoutCell>
+		</l:BlockLayoutRow>
+		<l:BlockLayoutRow class="sapUiNoContentPadding sapUiNoMargin">
+			<l:BlockLayoutCell backgroundColorSet="{worklistView>/BCELLCOLOR}" backgroundColorShade="{worklistView>/BCSHADE}">
+				<gt:Table fixedColumnCount="1" id="id_Supervisor_Table" enableColumnFreeze="false" width="100%" selectionMode="None"
+					rows="{path : 'worklistView>/aHR'}" rowMode="Interactive" enableSelectAll="false">
+					<gt:extension>
+						<OverflowToolbar style="Standard">
+							<ToolbarSpacer/>
+							<!-- <Button icon="sap-icon://excel-attachment" type="Accept"  enabled="{worklistView>/eFieldName_Editable}"
+								press="onPress_ExcelExport($event, 'id_Supervisor_Table', 'Supervisor')" tooltip="{i18n>excel}"/> -->
+							<Button icon="sap-icon://sys-add" type="Emphasized" text="{i18n>addNew}" press="OnPressAddColumn"
+								enabled="{worklistView>/eFieldName_Editable}" tooltip="{i18n>addNew}"/>
+							<!-- <Button icon="sap-icon://employee" type="Emphasized" tooltip="{i18n>delegate}" text="{i18n>delegate}" press="onItemSelect($event, 'page89')"
+								enabled="{worklistView>/eFieldName_Editable}"/> -->
+						</OverflowToolbar>
+					</gt:extension>
+					<gt:columns>
+						<gt:Column autoResizable="true" hAlign="Left" width="auto">
+							<Label text="{i18n>ID}" design="Bold" wrapping="true" required="false" textAlign="Left"/>
+							<gt:template>
+								<HBox>
+									<Text text="{worklistView>ID}" visible="{= ${worklistView>addedit}=== true}"/>
+									<Input value="{worklistView>ID}"  liveChange="onChangeNumMax" maxLength="5" 
+										visible="{= ${worklistView>addedit}=== false}"/>
+								</HBox>
+							</gt:template>
+						</gt:Column>
+						<gt:Column autoResizable="true" hAlign="Left" width="auto">
+							<Label text="{i18n>NAME}" design="Bold" wrapping="true" required="false" textAlign="Left"/>
+							<gt:template>
+                            <HBox> 
+								<Text text="{worklistView>NAME}"  visible="{= ${worklistView>addedit}=== true}"/>
+                                	<Input value="{worklistView>NAME}"  liveChange="onChangeTextMax" maxLength="100" 
+										visible="{= ${worklistView>addedit}=== false}"/>
+                                          </HBox> 
+							</gt:template>
+						</gt:Column>
+						
+						
+						<!--<gt:Column autoResizable="true" hAlign="Left" sortProperty="DAYS_REM" width="10rem">-->
+						<!--	<Label text="{i18n>lastUpdatedBy}" design="Bold" wrapping="true" textAlign="Left"/>-->
+						<!--	<gt:template>-->
+						<!--		<Text text="{DAYS_REM}"/>-->
+						<!--	</gt:template>-->
+						<!--</gt:Column>-->
+							<gt:Column autoResizable="true" hAlign="Left" width="auto">
+							<Label text="" design="Bold" wrapping="true" textAlign="Left"/>
+							<gt:template>
+<HBox>
+
+    <!-- Edit Button -->
+    <Button
+        tooltip="{i18n>edit}"
+        icon="sap-icon://edit"
+        type="Emphasized"
+        enabled="{worklistView>/eFieldName_Editable}"
+        press="onPressRoleEdit"
+        visible="{= ${worklistView>edit} &amp;&amp; ${worklistView>addedit} }"/>
+
+    <!-- Save Button -->
+    <Button
+        tooltip="{i18n>save}"
+        icon="sap-icon://save"
+        type="Accept"
+        press="onPressPostRole($event,'Supervisor')"
+        visible="{= !${worklistView>addedit} }"/>
+
+    <!-- Cancel (edit = false) -->
+    <Button
+        tooltip="{i18n>cancel}"
+        icon="sap-icon://cancel"
+        type="Reject"
+        class="sapUiTinyMarginBegin"
+        press="onPressHRCancel"
+        visible="{= !${worklistView>addedit} &amp;&amp; !${worklistView>edit} }"/>
+
+    <!-- Cancel (edit = true) -->
+    <Button
+        tooltip="{i18n>cancel}"
+        icon="sap-icon://cancel"
+        type="Reject"
+        class="sapUiTinyMarginBegin"
+        press="OnPressDeleteBidLOCK($event,'aHR')"
+        visible="{= !${worklistView>addedit} &amp;&amp; ${worklistView>edit} }"/>
+
+</HBox>
+
+
+							</gt:template>
+						</gt:Column>
+					</gt:columns>
+					<gt:noData>
+						<IllustratedMessage illustrationType="sapIllus-NoSearchResults" enableVerticalResponsiveness="true"/>
+					</gt:noData>
+				</gt:Table>
+			</l:BlockLayoutCell>
+		</l:BlockLayoutRow>
+	</l:BlockLayout>
+    </Page>
+</mvc:View>
